@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -19,4 +21,10 @@ class Task extends Model
     protected $casts = [
         'status' => 'boolean',
     ];
+
+    public static function deleteCompleted()
+{
+    return static::where('status', true)->delete();
 }
+}
+

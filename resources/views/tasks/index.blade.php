@@ -20,6 +20,12 @@
     </div>
 
     {{-- 未完了タスク一覧 --}}
+     @if ($tasks->isEmpty())
+        <p class="empty">未完了のタスクはありません。</p>
+    @else
+        <table>
+        </table>
+    @endif
     <table>
         <thead>
             <tr>
@@ -39,11 +45,45 @@
                             @method('PATCH')
                             <button type="submit" class="btn-success btn-sm">完了</button>
                         </form>
-                         <a href="{{ route('tasks.edit', $task->id) }}" class="btn btn-accent btn-sm">編集</a>
+
+                        <a href="{{ route('tasks.edit', $task->id) }}" class="btn btn-accent btn-sm">編集</a>
+
+                        <form action="{{ route('tasks.destroy', $task->id) }}" method="post"
+                              onsubmit="return confirm('本当に削除しますか？');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn-danger btn-sm">削除</button>
+                        </form>
                     </td>
                 </tr>
             @endforeach
         </tbody>
     </table>
+     {{-- 完了済みタスク一覧 --}}
+    @if ($doneTasks->isNotEmpty())
+        <h2 class="page-title" style="margin-top: 48px;">完了したタスク</h2>
+        <table>
+            <tbody>
+                @foreach ($doneTasks as $task)
+                    <tr>
+                        <td class="done">{{ $task->name }}</td>
+                        <td class="actions">
+                             <form action="{{ route('tasks.undo', $task->id) }}" method="post">
+                                @csrf
+                                @method('PATCH')
+                                <button type="submit" class="btn-success btn-sm">やっぱ終わってないわ</button>
+                            </form>
+                            <form action="{{ route('tasks.destroy', $task->id) }}" method="post"
+                                  onsubmit="return confirm('本当に削除しますか？');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn-danger btn-sm">削除</button>
+                            </form>
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @endif
 @endsection
     
