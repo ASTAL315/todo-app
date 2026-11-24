@@ -10,6 +10,7 @@
         <form action="{{ route('tasks.store') }}" method="post">
             @csrf
             <div class="form-row">
+                <input type="date" name="due_date">
                 <input type="text" name="name" value="{{ old('name') }}" placeholder="洗濯物をたたむ...">
                 <button type="submit">追加する</button>
             </div>
