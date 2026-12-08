@@ -48,6 +48,7 @@ class TaskController extends Controller
     {
         Task::create([
             'name'   => $request->validated('name'),
+            'due_date'   => $request->validated('due_date'),
             'status' => false,
         ]);
 

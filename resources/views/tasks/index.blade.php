@@ -32,6 +32,7 @@
             <tr>
                 <th>タスク</th>
                 <th>登録日時</th>
+                <th>期限</th>
                 <th></th>
             </tr>
         </thead>
@@ -40,6 +41,7 @@
                 <tr>
                     <td>{{ $task->name }}</td>
                     <td class="muted">{{ $task->created_at->format('Y/m/d H:i') }}</td>
+                    <td class="muted">{{ $task->due_date?->format('Y/m/d') ??'未定'}}</td>
                     <td class="actions">
                         <form action="{{ route('tasks.complete', $task->id) }}" method="post">
                             @csrf
